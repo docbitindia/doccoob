@@ -762,6 +762,20 @@ export function ReportSummaryCards({
             </label>
           ) : null}
 
+          {selectedVisual.type === "kpi_sparkline" ? (
+            <label className="grid gap-1.5 text-xs font-medium text-foreground sm:col-span-2">
+              <span>Element note (optional)</span>
+              <input
+                value={selectedVisual.note ?? ""}
+                onChange={(event) =>
+                  updateVisual(selectedVisual.id, { note: event.target.value.slice(0, 120) })
+                }
+                placeholder="Shown under the KPI card, e.g. source or caveats"
+                className="h-10 rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+              />
+            </label>
+          ) : null}
+
           <div className="min-w-0 sm:col-span-2">
             <span className="mb-2 block text-xs font-medium text-foreground">Color palette</span>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

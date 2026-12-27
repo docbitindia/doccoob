@@ -484,6 +484,7 @@ export function VisualSvgPreview({
               <span>Avg: <strong className="text-foreground">{data.avgLabel}</strong></span>
               <span>Max: <strong className="text-foreground">{data.maxLabel}</strong></span>
             </div>
+            {data.note ? <p className="text-[11px] leading-snug text-muted-foreground">{data.note}</p> : null}
           </div>
         ) : null}
       </div>

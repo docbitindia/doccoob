@@ -941,6 +941,13 @@ function drawKpiSparklineVisual(
   doc.text(`Min: ${data.minLabel}`, px, footY, { align: "left" });
   doc.text(`Avg: ${data.avgLabel}`, px + pw / 2, footY, { align: "center" });
   doc.text(`Max: ${data.maxLabel}`, px + pw, footY, { align: "right" });
+
+  if (data.note) {
+    doc.setFont(font, "normal");
+    doc.setFontSize(Math.max(6, statSize - 0.6));
+    doc.setTextColor(...BRAND.slate);
+    doc.text(ellipsize(doc, data.note, pw), px, footY + statSize + 1.5);
+  }
 }
 
 function drawVisualCard(
