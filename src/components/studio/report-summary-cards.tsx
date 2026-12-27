@@ -108,9 +108,11 @@ export function ReportSummaryCards({
   const editorScrollRef = useRef<HTMLDivElement>(null);
 
   const enabledVisuals = useMemo(() => visuals.filter((v) => v.enabled), [visuals]);
-  const dirty =
-    JSON.stringify(draft) !== JSON.stringify(visuals.slice(0, MAX_REPORT_VISUALS)) ||
-    draftPosition !== visualsPosition;
+  const baselineSnapshot = useMemo(() => JSON.stringify(visuals.slice(0, MAX_REPORT_VISUALS)), [visuals]);
+  const dirty = useMemo(
+    () => JSON.stringify(draft) !== baselineSnapshot || draftPosition !== visualsPosition,
+    [draft, baselineSnapshot, draftPosition, visualsPosition],
+  );
 
   useEffect(() => {
     if (!selectedId && draft.length > 0) {
@@ -534,6 +536,9 @@ export function ReportSummaryCards({
         />
 
         <div className="grid min-w-0 gap-3.5 rounded-xl border border-border bg-card p-3.5 sm:grid-cols-2 sm:p-4">
+          <div className="sm:col-span-2 border-b border-border pb-2">
+            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Basics</h4>
+          </div>
           <label className="grid min-w-0 gap-1.5 text-xs font-medium text-foreground">
             <span>Element type</span>
             <Select
@@ -543,9 +548,17 @@ export function ReportSummaryCards({
               onChange={(event) => {
                 const nextType = event.target.value as ReportVisualType;
                 const nextMeta = PDF_VISUAL_CATALOG.find((c) => c.type === nextType);
+                const wasScatter = selectedVisual.type === "scatter";
                 updateVisual(selectedVisual.id, {
                   type: nextType,
                   span: nextMeta?.defaultSpan ?? selectedVisual.span,
+                  // Series/X picks rarely transfer between chart families
+                  // (scatter X must be numeric, grouped-bar series categorical).
+                  seriesColumnId:
+                    !nextMeta?.needsSeries || wasScatter !== (nextType === "scatter")
+                      ? null
+                      : selectedVisual.seriesColumnId,
+                  categoryColumnId: nextMeta?.needsCategory ? selectedVisual.categoryColumnId : null,
                 });
               }}
             >
@@ -593,6 +606,12 @@ export function ReportSummaryCards({
               className="h-10 rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
             />
           </label>
+
+          {selectedMeta.needsCategory ? (
+            <div className="sm:col-span-2 -mb-1 border-b border-border pb-1.5">
+              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Data mapping</h4>
+            </div>
+          ) : null}
 
           {selectedMeta.needsCategory ? (
             <label className="grid gap-1.5 text-xs font-medium text-foreground">
@@ -683,6 +702,9 @@ export function ReportSummaryCards({
             selectedVisual.type === "waterfall" ||
             selectedVisual.type === "grouped_bar") ? (
             <>
+              <div className="sm:col-span-2 -mb-1 border-b border-border pb-1.5">
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Refine &amp; limit</h4>
+              </div>
               <label className="grid gap-1.5 text-xs font-medium text-foreground">
                 <span>Sort order</span>
                 <Select
@@ -775,6 +797,10 @@ export function ReportSummaryCards({
               />
             </label>
           ) : null}
+
+          <div className="sm:col-span-2 -mb-1 mt-1 border-b border-border pb-1.5">
+            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Appearance</h4>
+          </div>
 
           <div className="min-w-0 sm:col-span-2">
             <span className="mb-2 block text-xs font-medium text-foreground">Color palette</span>
