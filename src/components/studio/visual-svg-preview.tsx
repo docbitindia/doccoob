@@ -118,7 +118,7 @@ export function VisualSvgPreview({
           </svg>
         ) : data.kind === "category" && data.type === "horizontal_bar" ? (
           <div className="space-y-2 py-1">
-            {data.items.slice(0, 6).map((item, idx) => {
+            {data.items.map((item, idx) => {
               const maxAbs = Math.max(1e-6, ...data.items.map((i) => Math.abs(i.value)));
               const pct = Math.max(3, (Math.abs(item.value) / maxAbs) * 100);
               const color = data.paletteHex[idx % data.paletteHex.length]!;
@@ -164,7 +164,7 @@ export function VisualSvgPreview({
               })()}
             </svg>
             <div className="min-w-0 space-y-1.5">
-              {data.items.slice(0, 6).map((item, idx) => (
+              {data.items.map((item, idx) => (
                 <div key={`${item.label}-${idx}`} className="flex items-center justify-between gap-2 text-xs">
                   <span className="flex min-w-0 items-center gap-2">
                     <span className="size-2.5 shrink-0 rounded-sm" style={{ backgroundColor: data.paletteHex[idx % data.paletteHex.length] }} />

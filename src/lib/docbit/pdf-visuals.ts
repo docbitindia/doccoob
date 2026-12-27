@@ -661,7 +661,7 @@ export function resolveVisualData(
       }
     }
 
-    const topCats = [...catTotals.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, Math.min(limit, 8));
+    const topCats = [...catTotals.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, Math.min(limit, 12));
     const topSeries = [...seriesTotals.entries()].sort((a, b) => b[1].total - a[1].total).slice(0, 4);
     if (!topCats.length || !topSeries.length) {
       return { kind: "empty", title, subtitle, reason: "Not enough grouped values to compare series." };

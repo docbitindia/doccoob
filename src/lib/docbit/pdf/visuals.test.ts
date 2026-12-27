@@ -164,4 +164,48 @@ describe("PDF visuals engine and vector rendering", () => {
     assert.ok(recordsPos > visualPos, "Expected record count to render after visuals");
     assert.ok(tableHeadPos > recordsPos, "Expected data table to render after record count");
   });
+
+  it("honors the configured max-categories limit for category visuals", () => {
+    const cols = [
+      { ...processed.included[0]!, id: "c_region", sourceName: "Region", name: "Region", type: "text" as const },
+      { ...processed.included[0]!, id: "c_amt", sourceName: "Amount", name: "Amount", type: "number" as const },
+    ];
+    const rows = Array.from({ length: 40 }, (_, i) => ({
+      id: `r${i}`,
+      structural: false,
+      cells: { c_region: `Region ${String(i + 1).padStart(2, "0")}`, c_amt: (i + 1) * 10 },
+    }));
+    for (const type of ["horizontal_bar", "bar", "donut", "pie", "waterfall"] as const) {
+      for (const limit of [10, 12]) {
+        const visual = { ...createVisual(type, cols), categoryColumnId: "c_region", valueColumnId: "c_amt", limit };
+        const resolved = resolveVisualData(visual, rows, cols, "#0062D0");
+        assert.equal(resolved.kind, "category", `${type} should resolve`);
+        assert.equal(
+          resolved.items.length, limit,
+          `${type} with limit ${limit} should show exactly ${limit} categories, got ${resolved.items.length}`,
+        );
+      }
+    }
+  });
+
+  it("honors the configured max-categories limit for grouped bar charts", () => {
+    const cols = [
+      { ...processed.included[0]!, id: "c_cat", sourceName: "Category", name: "Category", type: "text" as const },
+      { ...processed.included[0]!, id: "c_seg", sourceName: "Segment", name: "Segment", type: "text" as const },
+      { ...processed.included[0]!, id: "c_val", sourceName: "Value", name: "Value", type: "number" as const },
+    ];
+    const rows = Array.from({ length: 120 }, (_, i) => ({
+      id: `r${i}`,
+      structural: false,
+      cells: {
+        c_cat: `Category ${String(Math.floor(i / 10) + 1).padStart(2, "0")}`,
+        c_seg: `Segment ${["A", "B", "C"][i % 3]!}`,
+        c_val: i + 1,
+      },
+    }));
+    const visual = { ...createVisual("grouped_bar", cols), categoryColumnId: "c_cat", seriesColumnId: "c_seg", valueColumnId: "c_val", limit: 12 };
+    const resolved = resolveVisualData(visual, rows, cols, "#0062D0");
+    assert.equal(resolved.kind, "grouped_bar");
+    assert.equal(resolved.series.categories.length, 12, `Expected 12 categories, got ${resolved.series.categories.length}`);
+  });
 });

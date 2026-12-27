@@ -298,7 +298,8 @@ function drawHorizontalBarVisual(
   font: PdfFontFamily,
   baseSize: number,
 ) {
-  const items = data.items.slice(0, Math.min(data.items.length, Math.max(3, Math.floor(ph / 16))));
+  const maxRows = Math.max(3, Math.floor(ph / 11));
+  const items = data.items.slice(0, Math.min(data.items.length, maxRows));
   const rowH = ph / items.length;
   const labelSize = Math.max(6.5, Math.min(8, baseSize - 1.2));
   const maxAbs = Math.max(1e-6, ...items.map((i) => Math.abs(i.value)));
@@ -580,7 +581,7 @@ function drawDonutOrPieVisual(
   const legY = sideBySide ? py + 4 : py + ringAreaH + 6;
   const legW = sideBySide ? pw - ringAreaW - 10 : pw;
   const legH = sideBySide ? ph - 8 : ph - ringAreaH - 6;
-  const visibleItems = items.slice(0, Math.min(items.length, Math.max(3, Math.floor(legH / 14))));
+  const visibleItems = items.slice(0, Math.min(items.length, Math.max(3, Math.floor(legH / 9))));
   const rowH = Math.min(18, legH / Math.max(1, visibleItems.length));
   const labelSize = Math.max(6.2, Math.min(8, baseSize - 1.3));
 
@@ -1033,8 +1034,14 @@ export function drawVisualsSection(
 
   const cardHeightFor = (v: ReportVisual, isFull: boolean) => {
     if (v.type === "kpi_sparkline" || v.type === "gauge") return 154;
-    if (isFull) return 182;
-    return 168;
+    const limit = Math.max(2, Math.min(14, v.limit ?? 8));
+    const base = isFull ? 182 : 168;
+    // Grow the card so every configured category actually fits instead of
+    // silently truncating rows the user explicitly asked for.
+    if (v.type === "horizontal_bar") return Math.max(base, 50 + 15 * limit);
+    if (v.type === "donut" || v.type === "pie") return Math.max(base, 150 + 9 * limit);
+    if (v.type === "grouped_bar") return Math.max(base, base + 12 * Math.max(0, Math.min(limit, 12) - 8));
+    return base;
   };
 
   let idx = 0;
