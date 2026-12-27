@@ -1,0 +1,25 @@
+export type PersistedWorkspaceShared = {
+  primarySection: string;
+  overviewView: string;
+  organizeCategory: string;
+  pdfReportView: string;
+  pdfOutputMode: string;
+  selectedTemplate: string;
+  templateMappings: Record<string, string>;
+  selectedDefinitionId: string;
+  definitionMappings: Record<string, string>;
+  dateOrder: "dmy" | "mdy";
+  dataset: unknown;
+  filters: unknown;
+  sorts: unknown;
+  replacements: unknown;
+  groups: unknown;
+  totals: unknown;
+  report: unknown;
+  includeStructural: boolean;
+  tool: string;
+  search: string;
+  originalRows: unknown;
+  preparation?: unknown;
+  cleaning?: unknown;
+};

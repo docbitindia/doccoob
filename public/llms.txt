@@ -1,0 +1,16 @@
+# DocBit
+
+> DocBit is a beta browser-based workspace for preparing spreadsheet data and generating PDF reports. It supports Excel, CSV, TSV and JSON files. No login or account is required during beta; file and data-size limits apply.
+
+Files are processed locally in the browser and are not uploaded to DocBit servers. Users can edit, clean, filter, sort, group and calculate data, then export prepared data or create a PDF report. Optional accounts, cloud processing, a dashboard and paid plans are possible future production features and are not part of the current beta.
+
+## Public pages
+
+- [DocBit](https://docbit.in/): Product overview and workspace entry.
+- [Features](https://docbit.in/features): Data preparation and PDF reporting features.
+- [About](https://docbit.in/about): Background on DocBit.
+- [Terms](https://docbit.in/terms): Terms of use.
+
+## Guidance
+
+- [Data preparation skill](https://docbit.in/skills/docbit-data-preparation/SKILL.md): A guide to preparing data and generating reports in the browser.

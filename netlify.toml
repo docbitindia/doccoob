@@ -1,0 +1,153 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[build.processing.html]
+  pretty_urls = false
+
+# Public pages are prerendered by the build.
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/features"
+  to = "/features.html"
+  status = 200
+
+[[redirects]]
+  from = "/plans"
+  to = "/plans.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/feedback"
+  to = "/feedback.html"
+  status = 200
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/features.html"
+  to = "/features"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/plans.html"
+  to = "/plans"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/feedback.html"
+  to = "/feedback"
+  status = 301
+  force = true
+
+# Workspace URLs depend on data saved in the current browser.
+[[redirects]]
+  from = "/:slug/edit"
+  to = "/app-shell.html"
+  status = 200
+
+[[redirects]]
+  from = "/:slug/arrange"
+  to = "/app-shell.html"
+  status = 200
+
+[[redirects]]
+  from = "/:slug/clean"
+  to = "/app-shell.html"
+  status = 200
+
+[[redirects]]
+  from = "/:slug/calculate"
+  to = "/app-shell.html"
+  status = 200
+
+[[redirects]]
+  from = "/:slug/pdf-generation"
+  to = "/app-shell.html"
+  status = 200
+
+[[redirects]]
+  from = "/workspace/:slug/:page"
+  to = "/app-shell.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# Hashed build assets never change: cache for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    # AdSense needs the site origin. Paths are still withheld from other origins.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Content-Security-Policy is set only in netlify/edge-functions/adsense-csp.ts.
+
+# Always revalidate the shell and manifest.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

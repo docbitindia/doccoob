@@ -1,0 +1,49 @@
+{
+  "name": "docbit",
+  "version": "1.28.14",
+  "private": true,
+  "description": "Fast dataset preparation and branded PDF generation platform.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/prerender-seo.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --import ./scripts/alias-loader.mjs --test src/lib/docbit/column-order.test.ts src/lib/docbit/column-type-validation.test.ts src/lib/docbit/cell-interaction.test.ts src/lib/docbit/engine.test.ts src/lib/docbit/workbook.test.ts src/lib/docbit/pdf/layout.test.ts src/lib/docbit/pdf/header.test.ts src/lib/docbit/pdf/renderer.test.ts src/lib/docbit/pdf/typography.test.ts src/lib/docbit/pdf/data-table.test.ts src/lib/docbit/pdf/filename.test.ts src/lib/docbit/pdf/footer.test.ts src/lib/docbit/pdf/color.test.ts src/lib/docbit/pdf/artifact.test.ts src/lib/docbit/local-workspace.test.ts src/lib/docbit/v7.test.ts src/lib/docbit/v8.test.ts src/lib/docbit/analytics.test.ts src/lib/docbit/analytics-pipeline.test.ts src/lib/docbit/report-summary.test.ts src/lib/docbit/report-definitions.test.ts src/lib/docbit/template-samples.test.ts src/lib/docbit/workspace.test.ts src/lib/docbit/document-model.test.ts src/lib/docbit/document-table.test.ts src/lib/docbit/report-sections.test.ts src/lib/docbit/blank-dataset.test.ts src/lib/docbit/dataset-editing.test.ts src/lib/docbit/row-number.test.ts src/lib/docbit/row-actions.test.ts src/lib/docbit/relative-row-view.test.ts src/lib/docbit/pdf/page-coordinator.test.ts src/lib/docbit/document-page-geometry.test.ts src/lib/docbit/grand-total-review.test.ts src/lib/docbit/grouping.test.ts src/lib/docbit/logo.test.ts src/lib/docbit/group-levels.test.ts src/lib/docbit/request-gate.test.ts src/lib/docbit/save-state.test.ts src/lib/docbit/preparation.test.ts src/lib/docbit/filters.test.ts src/lib/docbit/sorting.test.ts src/lib/docbit/replacements.test.ts src/lib/docbit/column-types.test.ts src/lib/docbit/quality.test.ts src/lib/docbit/history.test.ts src/lib/docbit/arrange.test.ts src/lib/install-prompt.test.ts scripts/adsense-csp.test.mjs",
+    "diagnose:deps": "node scripts/verify-dependency-environment.mjs",
+    "test:core": "node --experimental-strip-types --test src/lib/docbit/column-order.test.ts src/lib/docbit/column-type-validation.test.ts src/lib/docbit/cell-interaction.test.ts src/lib/docbit/analytics-pipeline.test.ts src/lib/docbit/analytics.test.ts src/lib/docbit/report-summary.test.ts src/lib/docbit/blank-dataset.test.ts src/lib/docbit/dataset-editing.test.ts src/lib/docbit/row-number.test.ts src/lib/docbit/row-actions.test.ts src/lib/docbit/relative-row-view.test.ts src/lib/docbit/document-model.test.ts src/lib/docbit/document-table.test.ts src/lib/docbit/local-workspace.test.ts src/lib/docbit/report-definitions.test.ts src/lib/docbit/report-sections.test.ts src/lib/docbit/template-samples.test.ts src/lib/docbit/v7.test.ts src/lib/docbit/v8.test.ts src/lib/docbit/workbook.test.ts src/lib/docbit/workspace.test.ts src/lib/docbit/pdf/filename.test.ts src/lib/docbit/pdf/footer.test.ts src/lib/docbit/pdf/layout.test.ts src/lib/docbit/pdf/header.test.ts src/lib/docbit/pdf/color.test.ts src/lib/docbit/pdf/artifact.test.ts src/lib/docbit/pdf/page-coordinator.test.ts src/lib/docbit/document-page-geometry.test.ts src/lib/docbit/grand-total-review.test.ts src/lib/docbit/grouping.test.ts src/lib/docbit/logo.test.ts src/lib/docbit/group-levels.test.ts src/lib/docbit/request-gate.test.ts src/lib/docbit/save-state.test.ts src/lib/docbit/preparation.test.ts src/lib/docbit/filters.test.ts src/lib/docbit/sorting.test.ts src/lib/docbit/replacements.test.ts src/lib/docbit/column-types.test.ts src/lib/docbit/quality.test.ts src/lib/docbit/history.test.ts src/lib/docbit/arrange.test.ts",
+    "test:adsense": "node --experimental-strip-types --test scripts/adsense-csp.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-dropdown-menu": "^2.1.16",
+    "@radix-ui/react-switch": "^1.2.6",
+    "@tanstack/react-virtual": "^3.14.26",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^0.510.0",
+    "papaparse": "^5.7.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.5.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "^22.16.5",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.7.0",
+    "vite": "^8.2.0"
+  }
+}
